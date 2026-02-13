@@ -1,0 +1,491 @@
+@import '~@microsoft/sp-office-ui-fabric-core/dist/sass/SPFabricCore.scss';
+
+// Animation keyframes
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(102, 126, 234, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(102, 126, 234, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotateGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spfxCrudOperation {
+  // Background cosmique animé
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  // Particules stellaires
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(255,255,255,0.2) 0%, transparent 30%),
+      radial-gradient(circle at 90% 50%, rgba(255,255,255,0.2) 0%, transparent 40%),
+      radial-gradient(circle at 30% 80%, rgba(255,255,255,0.2) 0%, transparent 35%),
+      radial-gradient(circle at 70% 30%, rgba(255,255,255,0.2) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  // Vagues animées
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to right, 
+      rgba(255,255,255,0.05), 
+      rgba(255,255,255,0.1), 
+      rgba(255,255,255,0.05));
+    transform: skewY(-2deg);
+    transform-origin: bottom left;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  // Style pour le conteneur principal - utilisera le div avec style inline
+  :global(div[style*="padding: 20px"]) {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 30px !important;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(20px);
+    border-radius: 48px 48px 48px 48px;
+    box-shadow: 
+      0 30px 60px -20px rgba(0,0,0,0.3),
+      0 0 0 1px rgba(255,255,255,0.2) inset;
+    border: 1px solid rgba(255,255,255,0.3);
+    animation: slideIn 0.8s ease-out;
+  }
+
+  // Style pour le titre principal
+  :global(h1[style*="color: '#0078d4'"]) {
+    font-size: 2.5em !important;
+    font-weight: 800 !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    border-bottom: 3px solid transparent !important;
+    border-image: linear-gradient(90deg, #667eea, #764ba2) !important;
+    border-image-slice: 1 !important;
+    padding-bottom: 20px !important;
+    margin-bottom: 30px !important;
+    position: relative;
+    display: flex;
+    align-items: center;
+    letter-spacing: -1px;
+    
+    &::before {
+      content: '🚀';
+      margin-right: 15px;
+      font-size: 1.2em;
+      -webkit-text-fill-color: initial;
+      color: #667eea;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 3px;
+      animation: pulseGlow 2s infinite;
+    }
+  }
+
+  // Style pour le message d'erreur
+  :global(div[style*="background-color: '#ffeeee'"]) {
+    background: linear-gradient(135deg, #ff6b6b, #ee5253) !important;
+    color: white !important;
+    padding: 18px 24px !important;
+    border-radius: 16px !important;
+    margin-bottom: 25px !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(238, 82, 83, 0.3) !important;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.4s ease-out;
+    
+    strong {
+      font-weight: 700;
+    }
+    
+    &::before {
+      content: '⚠️';
+      font-size: 1.4em;
+    }
+  }
+
+  // Style pour le formulaire
+  :global(div[style*="background-color: '#f5f5f5'"]) {
+    background: linear-gradient(135deg, #ffffff, #f8faff) !important;
+    border-radius: 24px !important;
+    padding: 35px !important;
+    margin: 30px 0 !important;
+    box-shadow: 0 20px 40px rgba(102, 126, 234, 0.1) !important;
+    border: 1px solid rgba(255,255,255,0.8) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+      box-shadow: 0 30px 60px rgba(102, 126, 234, 0.2) !important;
+      transform: translateY(-2px);
+    }
+    
+    :global(h3) {
+      font-size: 1.5em !important;
+      font-weight: 700 !important;
+      color: #2d3748 !important;
+      margin-bottom: 25px !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      
+      &::before {
+        content: '✨';
+        font-size: 1.2em;
+        animation: rotateGradient 10s linear infinite;
+      }
+    }
+  }
+
+  // Style pour les inputs
+  :global(input[style*="padding: 8px"]) {
+    width: 100% !important;
+    padding: 16px 20px !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    font-size: 15px !important;
+    transition: all 0.2s ease !important;
+    background: #f8fafc !important;
+    color: #1a202c !important;
+    font-weight: 500 !important;
+    margin-bottom: 15px !important;
+    
+    &:hover {
+      border-color: #667eea !important;
+      background: white !important;
+    }
+    
+    &:focus {
+      border-color: #667eea !important;
+      background: white !important;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1) !important;
+      outline: none !important;
+    }
+    
+    &[placeholder="Employee Name *"] {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23667eea"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 20px;
+    }
+    
+    &[placeholder="Department *"] {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23667eea"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 20px;
+    }
+    
+    &[placeholder="Experience (Years)"] {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23667eea"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 20px;
+    }
+  }
+
+  // Style pour la checkbox
+  :global(label[style*="display: block"]) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 14px 20px !important;
+    background: #f8fafc !important;
+    border-radius: 16px !important;
+    border: 2px solid #e2e8f0 !important;
+    transition: all 0.2s ease !important;
+    margin-bottom: 20px !important;
+    
+    &:hover {
+      background: white !important;
+      border-color: #667eea !important;
+    }
+    
+    :global(input[type="checkbox"]) {
+      width: 22px !important;
+      height: 22px !important;
+      cursor: pointer !important;
+      accent-color: #667eea !important;
+      margin: 0 !important;
+    }
+    
+    :global(span) {
+      font-weight: 600 !important;
+      color: #2d3748 !important;
+    }
+  }
+
+  // Style pour les boutons
+  :global(button) {
+    padding: 14px 28px !important;
+    border: none !important;
+    border-radius: 14px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    letter-spacing: 0.3px !important;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    &:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    &:active {
+      transform: scale(0.95) !important;
+    }
+    
+    // Bouton Update/Add
+    &[style*="padding: 8px 16px"] {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      color: white !important;
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3) !important;
+    }
+    
+    // Bouton Cancel
+    &[style*="marginRight: '10px'"] {
+      background: white !important;
+      color: #667eea !important;
+      border: 2px solid #667eea !important;
+    }
+    
+    // Bouton Edit
+    &[style*="backgroundColor: '#0078d4'"] {
+      background: linear-gradient(135deg, #667eea, #764ba2) !important;
+      padding: 8px 20px !important;
+      border-radius: 12px !important;
+      font-weight: 600 !important;
+      margin-right: 10px !important;
+      
+      &:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4) !important;
+      }
+    }
+    
+    // Bouton Delete
+    &[style*="backgroundColor: '#dc3545'"] {
+      background: linear-gradient(135deg, #f093fb, #f5576c) !important;
+      padding: 8px 20px !important;
+      border-radius: 12px !important;
+      font-weight: 600 !important;
+      
+      &:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 10px 20px rgba(245, 87, 108, 0.4) !important;
+      }
+    }
+  }
+
+  // Style pour le tableau
+  :global(table) {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: white !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
+    margin-top: 20px !important;
+    
+    :global(thead tr) {
+      background: linear-gradient(135deg, #667eea, #764ba2) !important;
+      
+      :global(th) {
+        padding: 18px 16px !important;
+        color: white !important;
+        font-weight: 700 !important;
+        font-size: 0.95em !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        border: none !important;
+      }
+    }
+    
+    :global(tbody tr) {
+      transition: all 0.2s ease !important;
+      
+      &:hover {
+        background: linear-gradient(135deg, rgba(102,126,234,0.05), rgba(118,75,162,0.05)) !important;
+        transform: scale(1.01) !important;
+      }
+      
+      :global(td) {
+        padding: 18px 16px !important;
+        border-bottom: 1px solid #edf2f7 !important;
+        color: #4a5568 !important;
+        font-weight: 500 !important;
+      }
+    }
+  }
+
+  // Style pour le statut Active/Inactive
+  :global(span[style*="backgroundColor: '#4caf50'"]) {
+    background: linear-gradient(135deg, #84fab0, #8fd3f4) !important;
+    padding: 6px 16px !important;
+    border-radius: 40px !important;
+    color: #1a5e3a !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    display: inline-block !important;
+    box-shadow: 0 4px 10px rgba(132, 250, 176, 0.3) !important;
+  }
+  
+  :global(span[style*="backgroundColor: '#f44336'"]) {
+    background: linear-gradient(135deg, #f093fb, #f5576c) !important;
+    padding: 6px 16px !important;
+    border-radius: 40px !important;
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    display: inline-block !important;
+    box-shadow: 0 4px 10px rgba(245, 87, 108, 0.3) !important;
+  }
+
+  // Style pour le texte de fin
+  :global(p[style*="marginTop: '20px'"]) {
+    margin-top: 30px !important;
+    padding: 20px !important;
+    background: linear-gradient(135deg, #f7fafc, #edf2f7) !important;
+    border-radius: 16px !important;
+    color: #4a5568 !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    border: 1px solid #e2e8f0 !important;
+    
+    :global(strong) {
+      color: #667eea !important;
+      background: rgba(102,126,234,0.1);
+      padding: 4px 12px;
+      border-radius: 40px;
+      margin-left: 8px;
+    }
+  }
+
+  // Responsive Design
+  @media (max-width: 768px) {
+    :global(div[style*="padding: 20px"]) {
+      padding: 25px 20px !important;
+      border-radius: 32px !important;
+    }
+    
+    :global(h1[style*="color: '#0078d4'"]) {
+      font-size: 1.8em !important;
+    }
+    
+    :global(table) {
+      display: block;
+      overflow-x: auto;
+    }
+    
+    :global(button) {
+      padding: 12px 20px !important;
+    }
+  }
+
+  // Dark mode support
+  @media (prefers-color-scheme: dark) {
+    :global(div[style*="background-color: '#f5f5f5'"]) {
+      background: rgba(45, 55, 72, 0.95) !important;
+      
+      :global(h3) {
+        color: white !important;
+      }
+    }
+    
+    :global(input) {
+      background: #2d3748 !important;
+      border-color: #4a5568 !important;
+      color: white !important;
+    }
+    
+    :global(table) {
+      background: #1a202c !important;
+      
+      :global(tbody tr) {
+        :global(td) {
+          color: #e2e8f0 !important;
+          border-bottom-color: #4a5568 !important;
+        }
+      }
+    }
+  }
+}

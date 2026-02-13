@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "spfx-crud-operation-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/spfxCrudOperation/SpfxCrudOperationWebPart.js",
+          "manifest": "./src/webparts/spfxCrudOperation/SpfxCrudOperationWebPart.manifest.json"
+        }
+      ]
+    },
+    "dashboard-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/dashboard/DashboardWebPart.js",
+          "manifest": "./src/webparts/dashboard/DashboardWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "SpfxCrudOperationWebPartStrings": "lib/webparts/spfxCrudOperation/loc/{locale}.js",
+    "DashboardWebPartStrings": "lib/webparts/dashboard/loc/{locale}.js"
+  }
+}

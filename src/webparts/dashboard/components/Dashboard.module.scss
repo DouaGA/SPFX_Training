@@ -1,0 +1,522 @@
+@import '~@microsoft/sp-office-ui-fabric-core/dist/sass/SPFabricCore.scss';
+
+.dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    color: white;
+
+    .titleSection {
+      h1 {
+        font-size: 2.2em;
+        font-weight: 800;
+        margin: 0 0 10px 0;
+        letter-spacing: -1px;
+      }
+
+      .subtitle {
+        font-size: 1em;
+        opacity: 0.9;
+        margin: 0;
+      }
+    }
+
+    .dateBox {
+      background: rgba(255,255,255,0.2);
+      padding: 15px 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+
+      .dateDay {
+        font-size: 1.1em;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .dateTime {
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .errorAlert {
+    background: linear-gradient(135deg, #ff6b6b, #ee5253);
+    color: white;
+    padding: 18px 24px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: slideIn 0.4s ease-out;
+  }
+
+  .loadingContainer {
+    text-align: center;
+    padding: 60px;
+    background: white;
+    border-radius: 24px;
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #e2e8f0;
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: rotate 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    p {
+      color: #718096;
+      font-weight: 600;
+    }
+  }
+
+  .kpiGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .kpiCard {
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    &.totalCard::before { background: linear-gradient(90deg, #667eea, #764ba2); }
+    &.activeCard::before { background: linear-gradient(90deg, #84fab0, #8fd3f4); }
+    &.inactiveCard::before { background: linear-gradient(90deg, #f093fb, #f5576c); }
+    &.deptCard::before { background: linear-gradient(90deg, #ffb347, #ff8c00); }
+
+    .kpiIcon {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2em;
+      background: #f8fafc;
+    }
+
+    .kpiContent {
+      flex: 1;
+
+      .kpiValue {
+        font-size: 2.5em;
+        font-weight: 800;
+        color: #2d3748;
+        line-height: 1;
+        display: block;
+      }
+
+      .kpiLabel {
+        font-size: 0.95em;
+        color: #718096;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    .kpiTrend {
+      margin-top: 10px;
+      font-size: 0.85em;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #f8fafc;
+
+      .trendUp { color: #48bb78; }
+      .trendDown { color: #f56565; }
+    }
+  }
+
+  .departmentSection {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+
+    .sectionHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+
+      h2 {
+        font-size: 1.5em;
+        font-weight: 700;
+        color: #2d3748;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .totalBadge {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.95em;
+      }
+    }
+
+    .departmentGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .departmentCard {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 20px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: white;
+        box-shadow: 0 10px 30px rgba(102,126,234,0.1);
+        transform: translateX(5px);
+      }
+
+      .departmentHeader {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+
+        .departmentColor {
+          width: 12px;
+          height: 12px;
+          border-radius: 4px;
+          margin-right: 12px;
+        }
+
+        .departmentName {
+          flex: 1;
+          font-weight: 700;
+          color: #2d3748;
+        }
+
+        .departmentCount {
+          font-size: 1.3em;
+          font-weight: 800;
+          color: #667eea;
+        }
+      }
+
+      .progressContainer {
+        .progressBar {
+          width: 100%;
+          height: 8px;
+          background: #edf2f7;
+          border-radius: 4px;
+          overflow: hidden;
+          margin-bottom: 10px;
+
+          .progressFill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.6s ease;
+          }
+        }
+
+        .progressStats {
+          display: flex;
+          justify-content: space-between;
+          font-size: 0.85em;
+          color: #718096;
+        }
+      }
+    }
+  }
+
+  .activitySection {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+
+    .sectionHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+
+      h2 {
+        font-size: 1.5em;
+        font-weight: 700;
+        color: #2d3748;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .refreshButton {
+        padding: 8px 20px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.95em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+        }
+      }
+    }
+
+    .activityFeed {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .activityItem {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background: #f8fafc;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      animation: slideIn 0.5s ease;
+
+      &:hover {
+        background: white;
+        box-shadow: 0 5px 15px rgba(102,126,234,0.1);
+        transform: translateX(5px);
+      }
+
+      .activityIcon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3em;
+        margin-right: 15px;
+
+        &.add {
+          background: linear-gradient(135deg, #84fab020, #8fd3f420);
+          color: #48bb78;
+        }
+
+        &.update {
+          background: linear-gradient(135deg, #667eea20, #764ba220);
+          color: #667eea;
+        }
+
+        &.delete {
+          background: linear-gradient(135deg, #f093fb20, #f5576c20);
+          color: #f56565;
+        }
+      }
+
+      .activityContent {
+        flex: 1;
+
+        .activityMessage {
+          font-weight: 600;
+          color: #2d3748;
+          margin-bottom: 5px;
+
+          strong {
+            color: #667eea;
+          }
+        }
+
+        .activityTime {
+          font-size: 0.85em;
+          color: #a0aec0;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+      }
+    }
+
+    .noActivity {
+      text-align: center;
+      padding: 40px;
+      color: #a0aec0;
+
+      span {
+        font-size: 3em;
+        display: block;
+        margin-bottom: 15px;
+      }
+
+      p {
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .summaryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+
+  .summaryCard {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .summaryIcon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #667eea20, #764ba220);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8em;
+      color: #667eea;
+    }
+
+    .summaryContent {
+      flex: 1;
+
+      h4 {
+        font-size: 0.95em;
+        color: #718096;
+        margin: 0 0 8px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .summaryValue {
+        font-size: 1.8em;
+        font-weight: 800;
+        color: #2d3748;
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .summarySubtext {
+        font-size: 0.85em;
+        color: #a0aec0;
+      }
+
+      .summaryProgress {
+        width: 100%;
+        height: 6px;
+        background: #edf2f7;
+        border-radius: 3px;
+        overflow: hidden;
+
+        .summaryProgressFill {
+          height: 100%;
+          background: linear-gradient(90deg, #667eea, #764ba2);
+          border-radius: 3px;
+          transition: width 0.6s ease;
+        }
+      }
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 1200px) {
+    .kpiGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summaryGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px;
+
+    .header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .kpiGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .summaryGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .departmentGrid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+}
